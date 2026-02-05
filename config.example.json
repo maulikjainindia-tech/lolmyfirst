@@ -1,0 +1,21 @@
+{
+  "host": "localhost",
+  "port": 25565,
+  "username": "TradeBot",
+  "password": "",
+  "version": "1.20.4",
+  "teleportCommand": "/tp {x} {y} {z}",
+  "ironPickup": {
+    "coords": { "x": 100, "y": 64, "z": 100 },
+    "chestCoords": { "x": 100, "y": 64, "z": 101 },
+    "ironItemName": "iron_ingot",
+    "ironCount": 32
+  },
+  "villagerTrading": {
+    "coords": { "x": 120, "y": 64, "z": 120 },
+    "tradeItemName": "iron_ingot",
+    "tradeOutputItemName": "emerald",
+    "tradeItemCount": 32
+  },
+  "loopDelayMs": 5000
+}

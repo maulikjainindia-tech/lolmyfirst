@@ -1,0 +1,15 @@
+{
+  "name": "mineflayer-trader-bot",
+  "version": "0.1.0",
+  "description": "Mineflayer bot that teleports for iron and trades with villagers in a loop.",
+  "main": "src/bot.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/bot.js"
+  },
+  "dependencies": {
+    "mineflayer": "^4.15.0",
+    "mineflayer-pathfinder": "^2.4.5",
+    "vec3": "^0.1.7"
+  }
+}

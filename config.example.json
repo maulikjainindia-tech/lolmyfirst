@@ -8,14 +8,22 @@
   "ironPickup": {
     "coords": { "x": 100, "y": 64, "z": 100 },
     "chestCoords": { "x": 100, "y": 64, "z": 101 },
-    "ironItemName": "iron_ingot",
-    "ironCount": 32
+    "ironItemName": "iron_ingot"
   },
   "villagerTrading": {
-    "coords": { "x": 120, "y": 64, "z": 120 },
+    "targets": [
+      { "x": 120, "y": 64, "z": 120 },
+      { "x": 122, "y": 64, "z": 120 },
+      { "x": 124, "y": 64, "z": 120 },
+      { "x": 126, "y": 64, "z": 120 },
+      { "x": 128, "y": 64, "z": 120 },
+      { "x": 130, "y": 64, "z": 120 },
+      { "x": 132, "y": 64, "z": 120 },
+      { "x": 134, "y": 64, "z": 120 },
+      { "x": 136, "y": 64, "z": 120 }
+    ],
     "tradeItemName": "iron_ingot",
-    "tradeOutputItemName": "emerald",
-    "tradeItemCount": 32
+    "tradeOutputItemName": "emerald"
   },
   "loopDelayMs": 5000
 }

@@ -65,8 +65,10 @@ async function runLoop() {
   while (looping) {
     await teleportTo(config.ironPickup.coords);
     await collectIronFromChest();
-    await teleportTo(config.villagerTrading.coords);
-    await tradeWithVillager();
+    for (const target of config.villagerTrading.targets) {
+      await teleportTo(target);
+      await tradeWithVillager();
+    }
     await delay(config.loopDelayMs);
   }
 }
@@ -98,7 +100,13 @@ async function collectIronFromChest() {
       bot.chat(`Unknown item: ${config.ironPickup.ironItemName}`);
       return;
     }
-    await chest.withdraw(item.id, null, config.ironPickup.ironCount);
+    const available = chest
+      .containerItems()
+      .filter((stack) => stack.name === config.ironPickup.ironItemName)
+      .reduce((sum, stack) => sum + stack.count, 0);
+    if (available > 0) {
+      await chest.withdraw(item.id, null, available);
+    }
   } finally {
     chest.close();
   }
@@ -135,10 +143,13 @@ async function tradeWithVillager() {
   const itemName = config.villagerTrading.tradeItemName;
   const available = countInventoryItem(itemName);
   const perTrade = trade.inputItem1.count;
+  const tradeLimit = Number.isFinite(config.villagerTrading.tradeItemCount)
+    ? config.villagerTrading.tradeItemCount
+    : Infinity;
   const maxTrades = Math.min(
     trade.maxTradeUses - trade.tradeUses,
     Math.floor(available / perTrade),
-    Math.floor(config.villagerTrading.tradeItemCount / perTrade)
+    Math.floor(tradeLimit / perTrade)
   );
   for (let i = 0; i < maxTrades; i += 1) {
     await tradeWindow.trade(targetTradeIndex, 1);
